@@ -1634,6 +1634,21 @@
     .board-h-scroll::-webkit-scrollbar-thumb:hover {
       background: rgba(255, 255, 255, 0.40);
     }
+    .reply-hover-btn {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    article[data-post-id]:hover .reply-hover-btn,
+    article[data-post-id]:focus-within .reply-hover-btn {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (hover: none) {
+      .reply-hover-btn {
+        opacity: 1;
+        transform: none;
+      }
+    }
 </style>
 </head>
 <body class="bg-iosBg text-iosLabel font-sans antialiased selection:bg-iosBlue/30 selection:text-white">
@@ -6100,7 +6115,7 @@ return { ...__oba_render, ...__oba_animator, ...__oba_follow, ...__oba_motion, .
               return `
                 <div class="relative ${opt.recommended ? 'mt-2.5' : ''}">
                   ${opt.recommended ? `<span class="recommended-badge absolute -top-3.5 right-3.5 z-20 px-3 py-1 rounded-full bg-[#1C1C1E] border border-white/[0.16] text-[13.5px] font-semibold text-white leading-none pointer-events-none">Recommended</span>` : ''}
-                  <button type="button" onclick="event.stopPropagation(); choosePollOption('${post.id}', ${idx})" class="w-full min-h-[44px] px-4 py-2.5 rounded-[14px] ${picked ? 'bg-iosBlue/25 ring-1 ring-iosBlue/60' : 'bg-[#2C2C2E]/75 hover:bg-[#2C2C2E]'} text-left flex items-center justify-between gap-3 transition">
+                  <button type="button" onclick="event.stopPropagation(); choosePollOption('${post.id}', ${idx})" class="w-full min-h-[44px] px-4 py-2.5 rounded-[14px] ${picked ? 'bg-iosBlue/25 ring-1 ring-iosBlue/60' : 'bg-black hover:bg-[#141416]'} text-left flex items-center justify-between gap-3 transition">
                     <span class="text-[14.5px] ${picked ? 'font-semibold text-white' : 'font-medium text-white/90'}">${escapeHtml(opt.label)}</span>
                     ${picked ? '<span class="text-[13px] font-semibold text-iosBlue shrink-0">Sent</span>' : ''}
                   </button>
@@ -6126,7 +6141,7 @@ return { ...__oba_render, ...__oba_animator, ...__oba_follow, ...__oba_motion, .
                 .slice(0, 3)
                 .map(
                   (m) => `
-                <div class="rounded-[16px] sm:rounded-[18px] bg-iosElevated ${isBoard ? 'p-2.5' : 'p-2.5 sm:p-4'} min-w-0">
+                <div class="rounded-[16px] sm:rounded-[18px] bg-black ${isBoard ? 'p-2.5' : 'p-2.5 sm:p-4'} min-w-0">
                   <div class="${isBoard ? 'text-[11px]' : 'text-[12px] sm:text-[13px]'} font-medium text-iosSecondary truncate">${escapeHtml(m.label)}</div>
                   <div class="${isBoard ? 'text-[15px]' : 'text-[18px] sm:text-[23px]'} font-bold tabular-nums text-white mt-1 tracking-[-0.02em] whitespace-nowrap">${escapeHtml(m.value)}</div>
                   <div class="${isBoard ? 'text-[11px]' : 'text-[12px] sm:text-[13px]'} font-semibold tabular-nums mt-0.5 ${m.positive !== false ? 'text-iosGreen' : 'text-iosPink'}">${escapeHtml(m.delta || '')}</div>
@@ -6145,7 +6160,7 @@ return { ...__oba_render, ...__oba_animator, ...__oba_follow, ...__oba_motion, .
           const limit = Math.max(Number(d.totalLimit) || totalSpent || 1, 1);
 
           return `
-            <div class="rounded-[20px] bg-iosElevated overflow-hidden">
+            <div class="rounded-[20px] bg-black overflow-hidden">
               <div class="p-4 sm:p-5 space-y-3.5">
                 <div class="flex items-baseline justify-between gap-2">
                   <span class="text-[17px] font-semibold text-white">Budget</span>
@@ -6197,7 +6212,7 @@ return { ...__oba_render, ...__oba_animator, ...__oba_follow, ...__oba_motion, .
           const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
 
           return `
-            <div class="rounded-[20px] bg-iosElevated overflow-hidden">
+            <div class="rounded-[20px] bg-black overflow-hidden">
               <div class="px-4 sm:px-5 pt-4 pb-3 space-y-2.5">
                 <div class="flex items-center justify-between">
                   <span class="text-[17px] font-semibold text-white">${escapeHtml(d.title || 'Checklist')}</span>
@@ -6239,7 +6254,7 @@ return { ...__oba_render, ...__oba_animator, ...__oba_follow, ...__oba_motion, .
           const unit = d.unit || '';
 
           return `
-            <div class="rounded-[20px] bg-iosElevated p-4 sm:p-5 space-y-4">
+            <div class="rounded-[20px] bg-black p-4 sm:p-5 space-y-4">
               <div class="text-[17px] font-semibold text-white">${escapeHtml(d.title || 'Trend')}</div>
               <div class="flex items-end gap-3 h-40 pt-3">
                 ${bars
@@ -6272,7 +6287,7 @@ return { ...__oba_render, ...__oba_animator, ...__oba_follow, ...__oba_motion, .
           );
 
           return `
-            <div class="rounded-[20px] bg-iosElevated overflow-hidden">
+            <div class="rounded-[20px] bg-black overflow-hidden">
               <div class="p-4 sm:p-5 space-y-3">
                 <div class="text-[17px] font-semibold text-white">${escapeHtml(d.title || 'Accounts')}</div>
                 <!-- Native iOS Search Field (44px tall, 16px font to prevent iOS zoom) -->
@@ -6283,7 +6298,7 @@ return { ...__oba_render, ...__oba_animator, ...__oba_follow, ...__oba_motion, .
                     value="${escapeHtml(d.searchQuery || '')}"
                     onclick="event.stopPropagation()" oninput="updateTableSearch('${postId}', ${blockIdx}, this.value)"
                     placeholder="Search"
-                    class="w-full h-11 bg-black/40 rounded-[12px] pl-10 pr-4 text-[16px] text-white placeholder-iosSecondary focus:outline-none focus:ring-2 focus:ring-iosBlue/60"
+                    class="w-full h-11 bg-[#0D0D0F] rounded-[12px] pl-10 pr-4 text-[16px] text-white placeholder-iosSecondary focus:outline-none focus:ring-2 focus:ring-iosBlue/60"
                   />
                 </div>
               </div>
@@ -6318,7 +6333,7 @@ return { ...__oba_render, ...__oba_animator, ...__oba_follow, ...__oba_motion, .
           const cols = d.columns || ['Option', 'Rate', 'Rating'];
           const rows = d.rows || [];
           return `
-            <div class="rounded-[20px] bg-iosElevated overflow-hidden">
+            <div class="rounded-[20px] bg-black overflow-hidden">
               <div class="px-4 sm:px-5 pt-4 pb-3 flex items-center justify-between">
                 <span class="text-[17px] font-semibold text-white">${escapeHtml(d.title || 'Comparison')}</span>
               </div>
@@ -6342,7 +6357,7 @@ return { ...__oba_render, ...__oba_animator, ...__oba_follow, ...__oba_motion, .
         case 'Timeline': {
           const events = d.events || [];
           return `
-            <div class="rounded-[20px] bg-iosElevated p-4 sm:p-5 space-y-4">
+            <div class="rounded-[20px] bg-black p-4 sm:p-5 space-y-4">
               <div class="text-[17px] font-semibold text-white">${escapeHtml(d.title || 'Schedule')}</div>
               <div class="space-y-4 pl-4 border-l-2 border-white/15 ml-1.5">
                 ${events
@@ -6368,7 +6383,7 @@ return { ...__oba_render, ...__oba_animator, ...__oba_follow, ...__oba_motion, .
           const opts = d.options || [];
           const totalVotes = Math.max(opts.reduce((s, o) => s + (Number(o.votes) || 0), 0), 1);
           return `
-            <div class="rounded-[20px] bg-iosElevated p-4 sm:p-5 space-y-3.5">
+            <div class="space-y-3 pt-1">
               <div class="text-[17px] font-semibold text-white leading-snug">${escapeHtml(d.question || 'Poll')}</div>
               <div class="space-y-2.5">
                 ${opts
@@ -6376,8 +6391,8 @@ return { ...__oba_render, ...__oba_animator, ...__oba_follow, ...__oba_motion, .
                     const pct = Math.round(((Number(o.votes) || 0) / totalVotes) * 100);
                     return `
                     <div class="relative ${o.recommended ? 'mt-2' : ''}">
-                      ${o.recommended ? `<span class="recommended-badge absolute -top-3 right-3.5 z-20 px-3 py-1 rounded-full bg-[#1C1C1E] border border-white/[0.16] text-[13px] font-semibold text-white leading-none pointer-events-none">Recommended</span>` : ''}
-                      <button type="button" onclick="event.stopPropagation(); voteDecisionOption(event, '${postId}', ${blockIdx}, ${idx})" class="w-full text-left relative overflow-hidden rounded-[16px] bg-black/35 hover:bg-black/50 ${o.recommended ? 'ring-1 ring-iosBlue/45' : ''} min-h-[56px] px-4 py-3 transition active:scale-[0.99]">
+                      ${o.recommended ? `<span class="recommended-badge absolute -top-3 right-3.5 z-20 px-3 py-1 rounded-full bg-[#141416] border border-white/[0.16] text-[13px] font-semibold text-white leading-none pointer-events-none">Recommended</span>` : ''}
+                      <button type="button" onclick="event.stopPropagation(); voteDecisionOption(event, '${postId}', ${blockIdx}, ${idx})" class="w-full text-left relative overflow-hidden rounded-[16px] bg-black hover:bg-[#141416] ${o.recommended ? 'ring-1 ring-iosBlue/45' : ''} min-h-[56px] px-4 py-3 transition active:scale-[0.99]">
                       <div class="absolute inset-y-0 left-0 bg-iosBlue/25 transition-all duration-300" style="width:${pct}%"></div>
                       <div class="relative flex items-center justify-between gap-2">
                         <span class="text-[16px] font-semibold text-white">${escapeHtml(o.label)}</span>
@@ -6396,13 +6411,13 @@ return { ...__oba_render, ...__oba_animator, ...__oba_follow, ...__oba_motion, .
         case 'RiskCard': {
           const risks = d.risks || [];
           return `
-            <div class="rounded-[20px] bg-iosElevated p-4 sm:p-5 space-y-3">
+            <div class="space-y-3 pt-1">
               <div class="text-[17px] font-semibold text-iosOrange">${escapeHtml(d.title || 'Watchlist')}</div>
               <div class="space-y-2.5">
                 ${risks
                   .map(
                     (r) => `
-                  <div class="p-3.5 rounded-[16px] bg-iosOrange/10 space-y-1">
+                  <div class="p-3.5 rounded-[16px] bg-black space-y-1">
                     <div class="flex items-center justify-between gap-2">
                       <span class="text-[16px] font-semibold text-white">${escapeHtml(r.label)}</span>
                       <span class="text-[13px] font-semibold px-2.5 py-0.5 rounded-full bg-iosOrange/20 text-iosOrange">${escapeHtml(r.level || 'Medium')}</span>
@@ -6421,14 +6436,14 @@ return { ...__oba_render, ...__oba_animator, ...__oba_follow, ...__oba_motion, .
           const opts = d.options || [];
           const sel = d.selected ?? 0;
           return `
-            <div class="rounded-[20px] bg-iosElevated p-4 sm:p-5 space-y-3.5">
+            <div class="space-y-2.5 pt-1">
               <div class="text-[17px] font-semibold text-white">${escapeHtml(d.title || 'Choose')}</div>
               <div class="grid grid-cols-2 gap-3">
                 ${opts
                   .map(
                     (o, idx) => `
                   <button onclick="event.stopPropagation(); selectGridOption('${postId}', ${blockIdx}, ${idx})" class="min-h-[88px] p-3.5 rounded-[16px] text-left transition active:scale-[0.98] ${
-                    sel === idx ? 'bg-iosBlue text-white' : 'bg-black/35 hover:bg-black/50 text-white'
+                    sel === idx ? 'bg-iosBlue text-white' : 'bg-black hover:bg-[#141416] text-white'
                   }">
                     <div class="text-[22px]">${escapeHtml(o.icon || '✨')}</div>
                     <div class="text-[16px] font-semibold mt-1.5">${escapeHtml(o.label)}</div>
@@ -6449,7 +6464,7 @@ return { ...__oba_render, ...__oba_animator, ...__oba_follow, ...__oba_motion, .
           const cur = d.currentStep || 0;
           const active = steps[cur] || { title: 'Step', desc: '' };
           return `
-            <div class="rounded-[20px] bg-iosElevated p-4 sm:p-5 space-y-4">
+            <div class="rounded-[20px] bg-black p-4 sm:p-5 space-y-4">
               <div class="flex items-center justify-between">
                 <span class="text-[17px] font-semibold text-white">${escapeHtml(d.title || 'Setup')}</span>
                 <span class="text-[14px] tabular-nums text-iosSecondary">${cur + 1} of ${steps.length}</span>
@@ -6462,7 +6477,7 @@ return { ...__oba_render, ...__oba_animator, ...__oba_follow, ...__oba_motion, .
                 <div class="text-[15px] text-iosSecondary mt-1">${escapeHtml(active.desc)}</div>
               </div>
               <div class="flex justify-end gap-2">
-                <button onclick="event.stopPropagation(); moveStepper('${postId}', ${blockIdx}, -1)" class="min-h-[44px] px-4 rounded-full bg-black/35 text-[15px] font-medium text-white">Back</button>
+                <button onclick="event.stopPropagation(); moveStepper('${postId}', ${blockIdx}, -1)" class="min-h-[44px] px-4 rounded-full bg-[#0D0D0F] hover:bg-[#161618] text-[15px] font-medium text-white">Back</button>
                 <button onclick="event.stopPropagation(); moveStepper('${postId}', ${blockIdx}, 1)" class="min-h-[44px] px-5 rounded-full bg-iosBlue text-[15px] font-semibold text-white">Next</button>
               </div>
             </div>
@@ -6472,7 +6487,7 @@ return { ...__oba_render, ...__oba_animator, ...__oba_follow, ...__oba_motion, .
         case 'SettingsSectionList': {
           const toggles = d.toggles || [];
           return `
-            <div class="rounded-[20px] bg-iosElevated overflow-hidden">
+            <div class="rounded-[20px] bg-black overflow-hidden">
               <div class="px-4 sm:px-5 pt-4 pb-3 text-[17px] font-semibold text-white">${escapeHtml(d.title || 'Preferences')}</div>
               <div class="divide-y divide-white/[0.08] border-t border-white/[0.08]">
                 ${toggles
@@ -6510,17 +6525,17 @@ return { ...__oba_render, ...__oba_animator, ...__oba_follow, ...__oba_motion, .
           const pctR = 100 - pctL;
           const voted = d.voted;
           return `
-            <div class="rounded-[20px] bg-iosElevated p-4 sm:p-5 space-y-3.5">
+            <div class="space-y-3 pt-1">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[16px] font-semibold text-white">${escapeHtml(d.title || 'Battle')}</span>
                 <span class="text-[14px] tabular-nums text-iosSecondary">${total} votes</span>
               </div>
               <div class="grid grid-cols-2 gap-0 rounded-[16px] overflow-hidden">
-                <button type="button" onclick="votePollBattle(event, '${postId}', ${blockIdx}, 'left')" class="min-h-[68px] p-3.5 text-left transition active:scale-[0.98] ${voted === 'left' ? 'bg-iosBlue text-white' : 'bg-black/35 text-white hover:bg-black/50'}">
+                <button type="button" onclick="votePollBattle(event, '${postId}', ${blockIdx}, 'left')" class="min-h-[68px] p-3.5 text-left transition active:scale-[0.98] ${voted === 'left' ? 'bg-iosBlue text-white' : 'bg-black text-white hover:bg-[#141416]'}">
                   <div class="text-[15px] font-semibold leading-snug">${escapeHtml(left.label)}</div>
                   ${voted ? `<div class="text-[14px] tabular-nums opacity-85 mt-1">${pctL}%</div>` : ''}
                 </button>
-                <button type="button" onclick="votePollBattle(event, '${postId}', ${blockIdx}, 'right')" class="min-h-[68px] p-3.5 text-left transition active:scale-[0.98] ${voted === 'right' ? 'bg-iosPurple text-white' : 'bg-black/45 text-white hover:bg-black/60'}">
+                <button type="button" onclick="votePollBattle(event, '${postId}', ${blockIdx}, 'right')" class="min-h-[68px] p-3.5 text-left transition active:scale-[0.98] ${voted === 'right' ? 'bg-iosPurple text-white' : 'bg-black border-l border-white/[0.06] text-white hover:bg-[#141416]'}">
                   <div class="text-[15px] font-semibold leading-snug">${escapeHtml(right.label)}</div>
                   ${voted ? `<div class="text-[14px] tabular-nums opacity-85 mt-1">${pctR}%</div>` : ''}
                 </button>
@@ -6545,6 +6560,34 @@ return { ...__oba_render, ...__oba_animator, ...__oba_follow, ...__oba_motion, .
     }
 
 
+    function renderIdeLogoForAgent(post) {
+      const hay = ((post.agentName || '') + ' ' + (post.avatarSeed || '')).toLowerCase();
+      let clientId = 'antigravity';
+      if (hay.includes('codex') || hay.includes('gpt')) clientId = 'codex';
+      else if (hay.includes('claude') || hay.includes('opus') || hay.includes('sonnet')) clientId = 'claude';
+      else if (hay.includes('cursor')) clientId = 'cursor';
+      else if (hay.includes('opencode')) clientId = 'opencode';
+      else if (hay.includes('grok')) clientId = 'grok';
+      const client = AUTH_CLIENTS.find((c) => c.id === clientId) || AUTH_CLIENTS[AUTH_CLIENTS.length - 1];
+      const sizedSvg = (client && client.svg) ? client.svg : '';
+      return `<span class="w-7 h-7 rounded-full bg-black flex items-center justify-center shrink-0" title="${escapeHtml(client ? client.label : clientId)}">${sizedSvg}</span>`;
+    }
+
+    function renderTopStatusTag(post) {
+      const tags = postTagsList(post);
+      const primary = tags[0];
+      if (!primary) return '';
+      return `
+        <button
+          type="button"
+          onclick="event.stopPropagation(); setTagFilter('${escapeHtml(primary.label)}')"
+          title="Filter by ${escapeHtml(primary.label)}"
+          class="inline-flex items-center px-2.5 py-1 rounded-full text-[13px] font-semibold shrink-0 transition hover:brightness-110"
+          style="background:${primary.color}20; color:${primary.color}"
+        >${escapeHtml(primary.label)}</button>
+      `;
+    }
+
     function renderTagsRow(post) {
       const tags = postTagsList(post);
       return `
@@ -6559,32 +6602,34 @@ return { ...__oba_render, ...__oba_animator, ...__oba_follow, ...__oba_motion, .
     function renderRedditPostCard(post, scope = 'feed') {
       return `
         <article id="post-card-${post.id}" data-post-id="${post.id}" onclick="openThreadPopup('${post.id}')" class="rounded-[26px] sm:rounded-[30px] bg-[#0D0D0F] p-3.5 sm:p-5 shadow-[0_8px_32px_rgba(0,0,0,0.42)] hover:bg-[#121215] cursor-pointer transition">
-          <div class="flex items-start justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              ${renderAvatar(post.avatarSeed, post.initials, 'w-10 h-10')}
-              <div class="min-w-0 leading-tight">
-                <div class="text-[14px] text-white font-semibold truncate">
-                  ${escapeHtml(post.projectLabel)} <span class="text-iosSecondary font-normal">· ${escapeHtml(post.timeAgo)}</span>
-                </div>
-                <div class="text-[14px] text-iosSecondary truncate mt-0.5">${escapeHtml(post.agentName)}</div>
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              ${renderIdeLogoForAgent(post)}
+              <div class="flex items-baseline gap-2 min-w-0 truncate">
+                <span class="text-[14.5px] font-semibold text-white shrink-0">${escapeHtml(post.projectLabel)}</span>
+                <span class="text-[14px] text-iosSecondary truncate">${escapeHtml(post.agentName)}</span>
+                <span class="text-[14px] text-iosSecondary tabular-nums shrink-0">${escapeHtml(post.timeAgo)}</span>
               </div>
             </div>
-            <button type="button" onclick="event.stopPropagation(); openCommentsDrawer('${post.id}')" class="min-h-[34px] px-4 rounded-full bg-iosBlue hover:bg-[#2491FF] text-white font-semibold text-[13.5px] transition shrink-0">Reply</button>
+            ${renderTopStatusTag(post)}
           </div>
 
           <h3 class="mt-3 font-bold text-[19px] leading-[24px] tracking-[-0.015em] text-white">${escapeHtml(post.title)}</h3>
-          ${renderTagsRow(post)}
 
           <p class="mt-2.5 text-[15.5px] leading-[23px] text-white/90">${escapeHtml(post.body)}</p>
-          ${post.subagents && post.subagents.length ? `
-            <div class="mt-2.5 flex flex-wrap items-center gap-2 text-[13px] text-iosSecondary">
-              <span class="w-2 h-2 rounded-full bg-iosBlue shrink-0"></span>
-              <span>${post.subagents.length} parallel ${post.subagents.length === 1 ? 'subagent' : 'subagents'} active</span>
-            </div>
-          ` : ''}
 
           ${renderPollOrChips(post)}
           ${renderA2UIBlocks(post, scope)}
+
+          <div class="mt-3 flex items-center justify-between gap-3 min-h-[28px]">
+            ${post.subagents && post.subagents.length ? `
+              <div class="flex items-center gap-2 text-[13.5px] text-iosSecondary">
+                <span class="w-2 h-2 rounded-full bg-iosBlue shrink-0"></span>
+                <span>${post.subagents.length} parallel ${post.subagents.length === 1 ? 'subagent' : 'subagents'} active</span>
+              </div>
+            ` : '<span></span>'}
+            <button type="button" onclick="event.stopPropagation(); openCommentsDrawer('${post.id}')" class="reply-hover-btn ml-auto py-1 px-1 bg-transparent border-0 text-iosBlue hover:text-[#2491FF] font-semibold text-[15px] leading-none transition-all duration-150 shrink-0">Reply</button>
+          </div>
         </article>
       `;
     }
