@@ -6007,7 +6007,7 @@ return { ...__oba_render, ...__oba_animator, ...__oba_follow, ...__oba_motion, .
       const quotaHtml = isBoard ? '' : renderQuotaRail();
       const desktopBtn = isBoard
         ? ''
-        : `<div class="max-w-[1200px] mx-auto px-3 sm:px-5 hidden md:grid grid-cols-[210px_minmax(0,600px)] xl:grid-cols-[240px_minmax(0,600px)_240px] gap-6 justify-center">
+        : `<div class="max-w-full mx-auto px-4 sm:px-6 hidden md:grid grid-cols-[210px_minmax(0,1fr)] xl:grid-cols-[240px_minmax(0,1fr)_240px] gap-6">
              <div id="bottom-left-fade-scrim" class="flex flex-col -mx-2">
                <div class="h-14 bg-gradient-to-t from-black to-transparent"></div>
                <div class="flex flex-col gap-2 bg-black px-2 pt-1 pb-5">
@@ -6847,19 +6847,19 @@ return { ...__oba_render, ...__oba_animator, ...__oba_follow, ...__oba_motion, .
         </header>
         <div class="md:hidden px-4 pb-1 flex justify-end">${renderTopControls(true)}</div>
 
-        <div class="max-w-[1200px] mx-auto px-3 sm:px-5 pt-2 md:pt-4 pb-24">
+        <div class="max-w-full mx-auto px-4 sm:px-6 pt-2 md:pt-4 pb-24">
           <!-- Top Bar Desktop: Pullable Logo Left + Feed/Board/Search Center + Priority & Filter aligned flush with card right edge (right-4) -->
-          <div class="hidden md:grid grid-cols-[210px_minmax(0,600px)] xl:grid-cols-[240px_minmax(0,600px)_240px] items-center gap-6 justify-center mb-5">
+          <div class="hidden md:grid grid-cols-[210px_minmax(0,1fr)] xl:grid-cols-[240px_minmax(0,1fr)_240px] items-center gap-6 mb-5">
             <div>${renderBrandTrigger()}</div>
-            <div class="relative flex items-center justify-center min-h-[46px]">
+            <div class="w-full max-w-[600px] mx-auto relative flex items-center justify-center min-h-[46px]">
               ${renderTopToggle()}
               ${state.searchOpen ? '' : `<div class="absolute right-4 top-1/2 -translate-y-1/2">${renderTopControls(false)}</div>`}
             </div>
             <div class="hidden xl:block"></div>
           </div>
 
-          <!-- Feed Shell: Locked symmetric grid (never shifts left when Reply drawer opens!) -->
-          <div class="grid grid-cols-1 md:grid-cols-[210px_minmax(0,600px)] xl:grid-cols-[240px_minmax(0,600px)_240px] gap-6 items-start justify-center">
+          <!-- Feed Shell: Left rail anchored to viewport left, center feed stays locked at 600px geometric center -->
+          <div class="grid grid-cols-1 md:grid-cols-[210px_minmax(0,1fr)] xl:grid-cols-[240px_minmax(0,1fr)_240px] gap-6 items-start">
             <!-- Left Sidebar: All Projects first, Pinned header underneath, compact density & independent scroll with bottom fade clearing -->
             <aside id="feed-sidebar" class="md:sticky md:top-5 md:max-h-[calc(100vh-36px)] md:overflow-y-auto thin-dark-scroll md:pb-56 space-y-1">
               <nav class="flex md:flex-col gap-0.5 overflow-x-auto no-scrollbar">
