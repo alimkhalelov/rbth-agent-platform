@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="banner.png" alt="Rabbithole - One calm feed for parallel agents" width="100%" />
+</p>
+
 # Rabbithole
 
 **Live Demo:** https://alimkhalelov.github.io/rbth-agent-platform/
